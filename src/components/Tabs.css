@@ -1,0 +1,99 @@
+.tabs-container {
+  display: flex;
+  gap: 0;
+  background: transparent;
+}
+
+.tabs-header {
+  width: 220px;
+  min-width: 180px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--soft-border);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.tabs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 4px;
+  margin: 0;
+  overflow-y: auto;
+}
+
+.tab-button {
+  background: transparent;
+  border: none;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: 10px;
+  transition: var(--transition);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tab-button:hover {
+  color: var(--text);
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+
+.tab-button.active {
+  color: var(--accent-2);
+  background: linear-gradient(90deg, rgba(79,134,255,0.08), rgba(79,134,255,0.04));
+}
+
+.tabs-content {
+  flex: 1;
+  min-height: 500px;
+  background: var(--panel-bg);
+  padding: 30px;
+  border-radius: 12px;
+  margin-left: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .tabs-list {
+    padding: 0;
+  }
+
+  .tab-button {
+    padding: 14px 18px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tabs-list {
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  .tab-button {
+    padding: 14px 12px;
+    font-size: 13px;
+  }
+
+  .tabs-content {
+    min-height: 400px;
+  }
+}
